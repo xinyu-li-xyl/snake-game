@@ -7,9 +7,9 @@ const statusEl = document.getElementById("status");
 const startBtn = document.getElementById("start-btn");
 const pauseBtn = document.getElementById("pause-btn");
 
-const baseInterval = 150;
-const minInterval = 70;
-const stepPenalty = 6;
+const baseInterval = 220;
+const minInterval = 110;
+const stepPenalty = 4;
 
 let cells = [];
 let snake = [];
@@ -44,12 +44,12 @@ function updateBestScore() {
 }
 
 function getCurrentInterval() {
-  const speedLevel = Math.floor(score / 50);
+  const speedLevel = Math.floor(score / 60);
   return Math.max(minInterval, baseInterval - speedLevel * stepPenalty);
 }
 
 function updateSpeedLabel() {
-  const level = Math.max(1, Math.floor(score / 50) + 1);
+  const level = Math.max(1, Math.floor(score / 60) + 1);
   speedEl.textContent = `${level}x`;
 }
 
