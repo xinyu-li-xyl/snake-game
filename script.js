@@ -3,6 +3,7 @@ const board = document.getElementById("board");
 const scoreEl = document.getElementById("score");
 const bestScoreEl = document.getElementById("best-score");
 const speedEl = document.getElementById("speed");
+const speedSelect = document.getElementById("speed-select");
 const statusEl = document.getElementById("status");
 const startBtn = document.getElementById("start-btn");
 const pauseBtn = document.getElementById("pause-btn");
@@ -10,6 +11,7 @@ const pauseBtn = document.getElementById("pause-btn");
 const baseInterval = 220;
 const minInterval = 110;
 const stepPenalty = 4;
+const defaultSpeedMultiplier = 1;
 
 let cells = [];
 let snake = [];
@@ -18,6 +20,7 @@ let nextDirection = { x: 1, y: 0 };
 let food = { x: 10, y: 10 };
 let score = 0;
 let bestScore = Number(localStorage.getItem("snake-best-score") || 0);
+let speedMultiplier = Number(speedSelect.value || defaultSpeedMultiplier);
 let isRunning = false;
 let isPaused = false;
 let gameTimer = null;
@@ -45,12 +48,13 @@ function updateBestScore() {
 
 function getCurrentInterval() {
   const speedLevel = Math.floor(score / 60);
-  return Math.max(minInterval, baseInterval - speedLevel * stepPenalty);
+  const scoreBoost = Math.max(0, baseInterval - speedLevel * stepPenalty);
+  return Math.max(minInterval, Math.round(scoreBoost / speedMultiplier));
 }
 
 function updateSpeedLabel() {
   const level = Math.max(1, Math.floor(score / 60) + 1);
-  speedEl.textContent = `${level}x`;
+  speedEl.textContent = `${(level * speedMultiplier).toFixed(2).replace(/\.00$/, "")}x`;
 }
 
 function setStatus(message) {
@@ -79,6 +83,7 @@ function resetGame() {
   nextDirection = { x: 1, y: 0 };
   score = 0;
   scoreEl.textContent = score;
+  speedMultiplier = Number(speedSelect.value || defaultSpeedMultiplier);
   updateSpeedLabel();
   food = generateFood();
   isRunning = true;
@@ -251,7 +256,17 @@ pauseBtn.addEventListener("click", () => {
   pauseGame();
 });
 
+speedSelect.addEventListener("change", () => {
+  speedMultiplier = Number(speedSelect.value || defaultSpeedMultiplier);
+  updateSpeedLabel();
+
+  if (isRunning && !isPaused) {
+    scheduleTimer();
+  }
+});
+
 bestScoreEl.textContent = bestScore;
+updateSpeedLabel();
 initBoard();
 render();
 setStatus("准备开始，按下开始游戏吧！");

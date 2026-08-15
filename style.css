@@ -70,6 +70,31 @@ h1 {
   margin-bottom: 14px;
 }
 
+.speed-row {
+  margin-bottom: 16px;
+}
+
+.speed-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.speed-picker select {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #0f172a;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
 button {
   border: none;
   border-radius: 10px;
