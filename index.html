@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-wrapper">
+      <h1>贪吃蛇</h1>
+
+      <div class="hud">
+        <div class="stat">分数：<span id="score">0</span></div>
+        <div class="stat">最佳：<span id="best-score">0</span></div>
+        <div class="stat">速度：<span id="speed">1x</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn">开始游戏</button>
+        <button id="pause-btn" class="secondary">暂停</button>
+      </div>
+
+      <div id="status" class="status">准备开始，按下开始游戏吧！</div>
+
+      <div id="board" class="board" aria-label="贪吃蛇游戏面板"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
